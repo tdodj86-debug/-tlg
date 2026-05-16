@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rin Luang Studio - ห้องอัดเสียงบ้านรินหลวง เชียงดาว</title>
+    
+    <!-- Google Fonts: Kanit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ====== CSS Variables & Reset ====== */
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1E1E1E;
+            --gold: #D4AF37;
+            --gold-light: #F6E27A;
+            --text: #E0E0E0;
+            --text-muted: #A0A0A0;
+            --border: #333;
+            --radius: 12px;
+            --transition: 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif; /* เปลี่ยนฟอนต์ให้ดูสวยงามขึ้น */
+            background-color: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-weight: 500;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        /* ====== Buttons ====== */
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            background: var(--gold);
+            color: #121212;
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-family: 'Kanit', sans-serif;
+            font-size: 1.1rem;
+        }
+
+        .btn:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ====== Navigation ====== */
+        nav {
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color var(--transition);
+            font-weight: 400;
+            font-size: 1.1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: var(--bg-card);
+                position: absolute;
+                top: 70px;
+                left: 20px;
+                right: 20px;
+                padding: 20px;
+                border-radius: var(--radius);
+                gap: 15px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+                border: 1px solid var(--border);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        /* ====== Hero ====== */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(18,18,18,0.8), rgba(18,18,18,0.6)), 
+                        url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.9);
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto 35px;
+            color: #ddd;
+        }
+
+        /* ====== About ====== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-grid img {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid var(--border);
+        }
+
+        .about-list {
+            margin-top: 20px;
+        }
+
+        .about-list p {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .about-list i {
+            color: var(--gold);
+            margin-top: 5px;
+        }
+
+        /* ====== Equipment Cards ====== */
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .equipment-card {
+            background: var(--bg-card);
+            padding: 30px 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+
+        .equipment-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .equipment-card i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .equipment-card h3 {
+            color: #fff;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .equipment-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ====== Pricing Table ====== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 40px 24px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: transform var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--gold);
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            color: var(--text);
+        }
+
+        .price {
+            font-size: 2.8rem;
+            font-weight: 600;
+            margin: 15px 0;
+            color: var(--gold-light);
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 20px 0 30px;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .pricing-card ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #2a2a2a;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .pricing-card ul li i {
+            color: var(--gold);
+            width: 20px;
+        }
+
+        .badge {
+            background: var(--gold);
+            color: #121212;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        /* ====== Contact ====== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            font-size: 1.1rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-info i {
+            color: var(--gold);
+            font-size: 1.5rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        .contact-info a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+
+        .contact-info a:hover {
+            color: var(--gold);
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: #222;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            font-family: 'Kanit', sans-serif;
+            transition: border var(--transition);
+        }
+
+        /* Form focus effect */
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+        }
+
+        .contact-form button {
+            width: 100%;
+            font-size: 1.2rem;
+        }
+
+        /* ====== Footer ====== */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #0a0a0a;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            color: var(--text-muted);
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--gold);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo"><i class="fa-solid fa-microphone-lines"></i> TLg studio</a>
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">เกี่ยวกับ</a></li>
+                <li><a href="#equipment">อุปกรณ์</a></li>
+                <li><a href="#pricing">ราคา</a></li>
+                <li><a href="#contact">ติดต่อ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container hero-content">
+            <h1>เสียงดี มีโปรดิวเซอร์ฟรี!</h1>
+            <p>ห้องอัดเสียงคุณภาพ บ้านรินหลวง อ.เชียงดาว พร้อมอุปกรณ์ครบ รับอัดเพลง พากย์เสียง ทำบีท ดูแลการผลิตโดยโปรดิวเซอร์ฟรีทุกขั้นตอน</p>
+            <a href="#contact" class="btn"><i class="fa-regular fa-calendar-check"></i> จองคิวเลย</a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2>เกี่ยวกับสตูดิโอของเรา</h2>
+            <div class="about-grid">
+                <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="ห้องอัดเสียงบ้านรินหลวง" loading="lazy">
+                <div>
+                    <p><strong>Rin Luang Studio</strong> ตั้งอยู่ที่บ้านรินหลวง อำเภอเชียงดาว จังหวัดเชียงใหม่ ห้องอัดของเราถูกออกแบบมาเพื่อศิลปินหน้าใหม่และมืออาชีพ ด้วยอุปกรณ์ที่คัดสรรมาอย่างดี</p>
+                    
+                    <div class="about-list">
+                        <p><i class="fa-solid fa-circle-check"></i> <span><strong>โปรดิวเซอร์ฟรี!</strong> – ช่วยดูแลการอัดเสียง จับจังหวะ และให้คำแนะนำตลอดเซสชั่น</span></p>
+                        <p><i class="fa-solid fa-circle-check"></i> <span>ห้องอัดเก็บเสียง พร้อมเครื่องปรับอากาศ เย็นสบายตลอดการอัด</span></p>
+                        <p><i class="fa-solid fa-circle-check"></i> <span>อุปกรณ์คุณภาพ ให้ผลลัพธ์ระดับมืออาชีพในราคาที่จับต้องได้</span></p>
+                        <p><i class="fa-solid fa-car"></i> <span>รับงานนอกสถานที่ทั่วอำเภอเชียงดาว (มีค่าเดินทางเพิ่มตามระยะทาง)</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipment Section -->
+    <section id="equipment" class="section" style="background: #181818;">
+        <div class="container">
+            <h2>อุปกรณ์ของเรา</h2>
+            <div class="equipment-grid">
+                <div class="equipment-card">
+                    <i class="fa-solid fa-microphone"></i>
+                    <h3>ไมโครโฟน</h3>
+                    <p>Onikuma (Dynamic)<br>Sennheiser X1 (Condenser)</p>
+                </div>
+                <div class="equipment-card">
+                    <i class="fa-solid fa-sliders"></i>
+                    <h3>ซาวด์การ์ด</h3>
+                    <p>Korfly Audio Interface<br>เสียงคมชัด ไม่มีดีเลย์</p>
+                </div>
+                <div class="equipment-card">
+                    <i class="fa-solid fa-headphones"></i>
+                    <h3>ลำโพง & หูฟังมอนิเตอร์</h3>
+                    <p>Fantech Studio Monitor<br>ฟังเสียงสมจริง ไม่หลอกหู</p>
+                </div>
+                <div class="equipment-card">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <h3>โปรแกรม</h3>
+                    <p>Audacity<br>สำหรับการบันทึกและตัดต่อ</p>
+                </div>
+                <div class="equipment-card">
+                    <i class="fa-solid fa-border-all"></i>
+                    <h3>การเก็บเสียง</h3>
+                    <p>แผ่นกรองเสียงรอบทิศทาง<br>และระบบไฟเสถียร</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section">
+        <div class="container">
+            <h2>ราคา & แพ็กเกจ</h2>
+            <p style="text-align:center; margin-bottom:40px; font-size:1.1rem;"><i class="fa-solid fa-headphones" style="color:var(--gold)"></i> <strong>โปรดิวเซอร์ฟรีทุกแพ็กเกจ!</strong> (ดูแลการอัดเสียง, จังหวะ, ให้คำแนะนำ)</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>1 ชั่วโมง</h3>
+                    <div class="price">฿199</div>
+                    <ul>
+                        <li><i class="fa-regular fa-clock"></i> อัดเสียง 1 ชม.</li>
+                        <li><i class="fa-solid fa-microphone-lines"></i> ใช้ไมค์ + ซาวด์การ์ด</li>
+                        <li><i class="fa-solid fa-user-tie"></i> โปรดิวเซอร์ดูแลฟรี</li>
+                    </ul>
+                    <a href="#contact" class="btn" style="width:100%; background:transparent; border:1px solid var(--gold); color:var(--gold);">เลือกแพ็กเกจนี้</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>3 ชั่วโมง</h3>
+                    <div class="price">฿399</div>
+                    <ul>
+                        <li><i class="fa-regular fa-clock"></i> อัดเสียง 3 ชม.</li>
+                        <li><i class="fa-regular fa-file-audio"></i> รับไฟล์ WAV คุณภาพสูง</li>
+                        <li><i class="fa-solid fa-user-tie"></i> โปรดิวเซอร์ดูแลฟรี</li>
+                    </ul>
+                    <a href="#contact" class="btn" style="width:100%; background:transparent; border:1px solid var(--gold); color:var(--gold);">เลือกแพ็กเกจนี้</a>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>6 ชั่วโมง <span class="badge">ยอดฮิต</span></h3>
+                    <div class="price">฿799</div>
+                    <ul>
+                        <li><i class="fa-regular fa-clock"></i> อัดเสียงได้ยาวจุใจ 6 ชม.</li>
+                        <li><i class="fa-solid fa-music"></i> <strong>ทำบีทให้ฟรี!</strong></li>
+                        <li><i class="fa-solid fa-compact-disc"></i> รับไฟล์เสียง Master พร้อมใช้</li>
+                        <li><i class="fa-solid fa-user-tie"></i> โปรดิวเซอร์ดูแลฟรี</li>
+                    </ul>
+                    <a href="#contact" class="btn" style="width:100%">จองคิวด่วน</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>1 วัน <span class="badge">คุ้มสุด</span></h3>
+                    <div class="price">฿1,199</div>
+                    <ul>
+                        <li><i class="fa-regular fa-clock"></i> 10++ ชม.เต็ม (เหมา 1 วัน)</li>
+                        <li><i class="fa-solid fa-music"></i> <strong>ทำบีทให้ฟรี!</strong></li>
+                        <li><i class="fa-solid fa-drum"></i> อัดได้หลายเครื่องดนตรี</li>
+                        <li><i class="fa-solid fa-user-tie"></i> โปรดิวเซอร์ดูแลฟรี</li>
+                    </ul>
+                    <a href="#contact" class="btn" style="width:100%; background:transparent; border:1px solid var(--gold); color:var(--gold);">เลือกแพ็กเกจนี้</a>
+                </div>
+            </div>
+            <p style="text-align:center; margin-top:30px; color:#A0A0A0; font-size: 0.9rem;">
+                📌 หมายเหตุ: ราคาข้างต้นสำหรับใช้บริการที่สตูดิโอ (บ้านรินหลวง) <br>
+                กรณีเรียกใช้บริการนอกสถานที่ จะมีการคิดค่าเดินทางเพิ่มตามระยะทางจริง
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section" style="background: #181818;">
+        <div class="container">
+            <h2>จองคิว / ติดต่อเรา</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <p>
+                        <i class="fa-solid fa-phone-volume"></i> 
+                        <span><strong>เบอร์โทร:</strong> <br><a href="tel:0636871034" style="font-size: 1.3rem; font-weight: 600; color: var(--gold);">063-687-1034</a></span>
+                    </p>
+                    <p>
+                        <i class="fa-solid fa-envelope"></i> 
+                        <span><strong>อีเมล:</strong> <br><a href="mailto:tdodj86@gmail.com">tdodj86@gmail.com</a></span>
+                    </p>
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i> 
+                        <span><strong>ที่ตั้งสตูดิโอ:</strong> <br>บ้านรินหลวง ตำบลเมืองนะ อำเภอเชียงดาว จังหวัดเชียงใหม่</span>
+                    </p>
+                    
+                    <!-- แผนที่ชี้ไปที่โซนเมืองนะ/เชียงดาว -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d119859.39766487196!2d98.8878502!3d19.6053334!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30d08a5433f4fa7b%3A0x40346c5fa8b7de0!2z4LiV4Liz4Lia4LilIOC5gOC4oeC4t-C4reC4h-C4meC4sCDguK3guLPguYDguKDguK3guYDguIrguLXguKLguIfguJTguLLguKcg4LmA4LiK4Li14Lii4LiH4LmD4Lir4Lih4LmIIDUwMTUw!5e0!3m2!1sth!2sth!4v1700000000000!5m2!1sth!2sth" width="100%" height="220" style="border:0; border-radius:12px; margin-top:10px; opacity: 0.9;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <input type="text" name="name" placeholder="ชื่อ-นามสกุล ของคุณ" required>
+                    <input type="tel" name="phone" placeholder="เบอร์โทรศัพท์ติดต่อกลับ" required>
+                    <input type="email" name="email" placeholder="อีเมล (ถ้ามี)">
+                    <select name="package" required>
+                        <option value="" disabled selected>-- เลือกแพ็กเกจที่สนใจ --</option>
+                        <option value="1hr">1 ชั่วโมง (199 บาท)</option>
+                        <option value="3hr">3 ชั่วโมง (399 บาท)</option>
+                        <option value="6hr">6 ชั่วโมง (799 บาท) + ทำบีทฟรี</option>
+                        <option value="1day">1 วัน (1,199 บาท) + ทำบีทฟรี</option>
+                        <option value="outside">บริการนอกสถานที่ / อื่นๆ</option>
+                    </select>
+                    <textarea name="message" rows="4" placeholder="ระบุวันที่สะดวก, เวลาที่ต้องการจอง, หรือข้อความเพิ่มเติม..."></textarea>
+                    <button type="submit" class="btn"><i class="fa-regular fa-paper-plane"></i> ส่งข้อความจองคิว</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-icons">
+            <a href="#" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        <p>© 2026 Rin Luang Studio. All rights reserved.</p>
+    </footer>
+
+    <!-- JS Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // เปลี่ยนไอคอนเวลาเปิด/ปิดเมนู
+            const icon = menuToggle.querySelector('i');
+            if(navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // ปิดเมนูเมื่อคลิกลิงก์ (สำหรับมือถือ)
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.querySelector('i').classList.replace('fa-xmark', 'fa-bars');
+            });
+        });
+
+        // ฟอร์มส่งข้อมูล (จำลองการทำงาน)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // ถ้าอนาคตจะต่อส่งเข้า Email จริงๆ สามารถใช้บริการอย่าง Formspree.io ได้
+            alert('ขอบคุณสำหรับข้อความครับ/ค่ะ! ทางบ้านรินหลวงสตูดิโอจะรีบติดต่อกลับไปที่เบอร์โทรศัพท์ของคุณโดยเร็วที่สุด');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
